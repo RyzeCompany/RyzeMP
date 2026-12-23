@@ -30,6 +30,9 @@ use pocketmine\data\SavedDataLoadingException;
 use pocketmine\network\mcpe\protocol\AvailableActorIdentifiersPacket;
 use pocketmine\network\mcpe\protocol\BiomeDefinitionListPacket;
 use pocketmine\network\mcpe\protocol\JigsawStructureDataPacket;
+use pocketmine\network\mcpe\protocol\types\SerializableVoxelCells;
+use pocketmine\network\mcpe\protocol\types\SerializableVoxelShape;
+use pocketmine\network\mcpe\protocol\VoxelShapesPacket;
 use pocketmine\network\mcpe\protocol\serializer\NetworkNbtSerializer;
 use pocketmine\network\mcpe\protocol\types\biome\BiomeDefinitionEntry;
 use pocketmine\network\mcpe\protocol\types\CacheableNbt;
@@ -127,6 +130,23 @@ class StaticPacketCache{
 	}
 
 	private JigsawStructureDataPacket $jigsawStructureData;
+	private ?VoxelShapesPacket $voxelShapes = null;
+
+	public function getVoxelShapes() : VoxelShapesPacket{
+		if($this->voxelShapes !== null){
+			return $this->voxelShapes;
+		}
+		$data = json_decode(Filesystem::fileGetContents(\pocketmine\BEDROCK_DATA_PATH . "voxel_shapes-1.26.70.json"), true, flags: JSON_THROW_ON_ERROR);
+		$shapes = [];
+		foreach($data["shapes"] as $shape){
+			$cells = $shape["cells"];
+			$shapes[] = new SerializableVoxelShape(
+				new SerializableVoxelCells($cells["x_size"], $cells["y_size"], $cells["z_size"], $cells["storage"]),
+				$shape["x_coords"], $shape["y_coords"], $shape["z_coords"]
+			);
+		}
+		return $this->voxelShapes = VoxelShapesPacket::create($shapes, array_column($data["names"], "id", "name"), 0);
+	}
 
 	/**
 	 * $jigsawStructureData is optional so that code written for PocketMine-MP 5.44.3 keeps working: the vanilla rules
