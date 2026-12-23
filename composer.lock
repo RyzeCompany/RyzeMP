@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "c3b61329af63a5682e4c57b05e5cf9cf",
+    "content-hash": "6fb24b3666c1897d3aa49ae7df01095e",
     "packages": [
         {
             "name": "adhocore/json-comment",
@@ -813,16 +813,16 @@
         },
         {
             "name": "ryzemcbe/bedrock-data",
-            "version": "dev-feature/bedrock-1.26.70",
+            "version": "v1.0.0-beta.3",
             "source": {
                 "type": "git",
                 "url": "https://github.com/RyzeCompany/BedrockData.git",
-                "reference": "5fbb5cc5795bc5e3ca980c725375f7ceb6618196"
+                "reference": "2e2be490193bfb14e2ae93eac93601e6a798097e"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/RyzeCompany/BedrockData/zipball/5fbb5cc5795bc5e3ca980c725375f7ceb6618196",
-                "reference": "5fbb5cc5795bc5e3ca980c725375f7ceb6618196",
+                "url": "https://api.github.com/repos/RyzeCompany/BedrockData/zipball/2e2be490193bfb14e2ae93eac93601e6a798097e",
+                "reference": "2e2be490193bfb14e2ae93eac93601e6a798097e",
                 "shasum": ""
             },
             "type": "library",
@@ -835,20 +835,20 @@
                 "source": "https://github.com/RyzeCompany/BedrockData",
                 "issues": "https://github.com/RyzeCompany/BedrockData/issues"
             },
-            "time": "2026-12-23T11:11:24+00:00"
+            "time": "2026-12-23T11:56:39+00:00"
         },
         {
             "name": "ryzemcbe/bedrock-protocol",
-            "version": "dev-feature/bedrock-1.26.70",
+            "version": "v1.0.0-beta.4",
             "source": {
                 "type": "git",
                 "url": "https://github.com/RyzeCompany/BedrockProtocol.git",
-                "reference": "0dd5a543b85696011e399a33bd3e1505666a8b23"
+                "reference": "61bb798348eee034ab888593c8d866145c0cdc5a"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/RyzeCompany/BedrockProtocol/zipball/0dd5a543b85696011e399a33bd3e1505666a8b23",
-                "reference": "0dd5a543b85696011e399a33bd3e1505666a8b23",
+                "url": "https://api.github.com/repos/RyzeCompany/BedrockProtocol/zipball/61bb798348eee034ab888593c8d866145c0cdc5a",
+                "reference": "61bb798348eee034ab888593c8d866145c0cdc5a",
                 "shasum": ""
             },
             "require": {
@@ -892,21 +892,21 @@
                 "source": "https://github.com/RyzeCompany/BedrockProtocol",
                 "issues": "https://github.com/RyzeCompany/BedrockProtocol/issues"
             },
-            "time": "2026-12-23T11:11:01+00:00"
+            "time": "2026-12-23T12:14:26+00:00"
         },
         {
             "name": "symfony/filesystem",
             "version": "v6.4.50",
             "source": {
-                "url": "https://github.com/symfony/filesystem.git",
                 "type": "git",
+                "url": "https://github.com/symfony/filesystem.git",
                 "reference": "9c54f695d2fcfb0bb21c8003b7a038bc631aa2e9"
             },
             "dist": {
-                "url": "https://api.github.com/repos/symfony/filesystem/zipball/9c54f695d2fcfb0bb21c8003b7a038bc631aa2e9",
                 "type": "zip",
-                "shasum": "",
-                "reference": "9c54f695d2fcfb0bb21c8003b7a038bc631aa2e9"
+                "url": "https://api.github.com/repos/symfony/filesystem/zipball/9c54f695d2fcfb0bb21c8003b7a038bc631aa2e9",
+                "reference": "9c54f695d2fcfb0bb21c8003b7a038bc631aa2e9",
+                "shasum": ""
             },
             "require": {
                 "php": ">=8.1",
@@ -2800,8 +2800,8 @@
     "aliases": [],
     "minimum-stability": "stable",
     "stability-flags": {
-        "ryzemcbe/bedrock-data": 20,
-        "ryzemcbe/bedrock-protocol": 20
+        "ryzemcbe/bedrock-data": 10,
+        "ryzemcbe/bedrock-protocol": 10
     },
     "prefer-stable": false,
     "prefer-lowest": false,
