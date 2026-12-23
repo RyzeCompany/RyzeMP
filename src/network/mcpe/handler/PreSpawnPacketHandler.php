@@ -129,6 +129,10 @@ class PreSpawnPacketHandler extends PacketHandler{
 				$this->session->sendDataPacket(StaticPacketCache::getInstance()->getJigsawStructureData());
 			}
 
+			if($protocolId >= ProtocolInfo::PROTOCOL_1_26_70){
+				$this->session->sendDataPacket(StaticPacketCache::getInstance()->getVoxelShapes());
+			}
+
 			$blockNetworkIdsAreHashes = $protocolId >= ProtocolInfo::PROTOCOL_1_26_52;
 			$blockPalette = [];
 			if(!$blockNetworkIdsAreHashes){

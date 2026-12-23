@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "4b3fdcb05c01e3136b41401022816994",
+    "content-hash": "c3b61329af63a5682e4c57b05e5cf9cf",
     "packages": [
         {
             "name": "adhocore/json-comment",
@@ -813,44 +813,42 @@
         },
         {
             "name": "ryzemcbe/bedrock-data",
-            "version": "v1.0.0-beta.2",
+            "version": "dev-feature/bedrock-1.26.70",
             "source": {
                 "type": "git",
                 "url": "https://github.com/RyzeCompany/BedrockData.git",
-                "reference": "e7e7b7f1b2e125b87792d27cb9a61d74120b08c8"
+                "reference": "5fbb5cc5795bc5e3ca980c725375f7ceb6618196"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/RyzeCompany/BedrockData/zipball/e7e7b7f1b2e125b87792d27cb9a61d74120b08c8",
-                "reference": "e7e7b7f1b2e125b87792d27cb9a61d74120b08c8",
+                "url": "https://api.github.com/repos/RyzeCompany/BedrockData/zipball/5fbb5cc5795bc5e3ca980c725375f7ceb6618196",
+                "reference": "5fbb5cc5795bc5e3ca980c725375f7ceb6618196",
                 "shasum": ""
             },
             "type": "library",
-            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "CC0-1.0"
             ],
             "description": "Blobs of data generated from Minecraft: Bedrock Edition, used by PocketMine-MP",
             "homepage": "https://github.com/RyzeCompany/BedrockData",
             "support": {
-                "issues": "https://github.com/RyzeCompany/BedrockData/issues",
-                "source": "https://github.com/RyzeCompany/BedrockData"
+                "source": "https://github.com/RyzeCompany/BedrockData",
+                "issues": "https://github.com/RyzeCompany/BedrockData/issues"
             },
-            "time": "2026-10-31T03:38:53+00:00",
-            "published-time": "2026-10-31T03:39:18+00:00"
+            "time": "2026-12-23T11:11:24+00:00"
         },
         {
             "name": "ryzemcbe/bedrock-protocol",
-            "version": "v1.0.0-beta.3",
+            "version": "dev-feature/bedrock-1.26.70",
             "source": {
                 "type": "git",
                 "url": "https://github.com/RyzeCompany/BedrockProtocol.git",
-                "reference": "16b885860d301959548d41d001fa520fd416a9d4"
+                "reference": "0dd5a543b85696011e399a33bd3e1505666a8b23"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/RyzeCompany/BedrockProtocol/zipball/16b885860d301959548d41d001fa520fd416a9d4",
-                "reference": "16b885860d301959548d41d001fa520fd416a9d4",
+                "url": "https://api.github.com/repos/RyzeCompany/BedrockProtocol/zipball/0dd5a543b85696011e399a33bd3e1505666a8b23",
+                "reference": "0dd5a543b85696011e399a33bd3e1505666a8b23",
                 "shasum": ""
             },
             "require": {
@@ -875,18 +873,26 @@
                     "pocketmine\\network\\mcpe\\protocol\\": "src/"
                 }
             },
-            "notification-url": "https://packagist.org/downloads/",
+            "autoload-dev": {
+                "psr-4": {
+                    "pocketmine\\network\\mcpe\\protocol\\": "tests/phpunit/"
+                }
+            },
+            "scripts": {
+                "update-create-methods": [
+                    "@php tools/generate-create-static-methods.php"
+                ]
+            },
             "license": [
                 "LGPL-3.0-or-later"
             ],
             "description": "An implementation of the Minecraft: Bedrock Edition protocol in PHP",
             "homepage": "https://github.com/RyzeCompany/BedrockProtocol",
             "support": {
-                "issues": "https://github.com/RyzeCompany/BedrockProtocol/issues",
-                "source": "https://github.com/RyzeCompany/BedrockProtocol"
+                "source": "https://github.com/RyzeCompany/BedrockProtocol",
+                "issues": "https://github.com/RyzeCompany/BedrockProtocol/issues"
             },
-            "time": "2026-11-05T20:18:11+00:00",
-            "published-time": "2026-11-05T20:19:01+00:00"
+            "time": "2026-12-23T11:11:01+00:00"
         },
         {
             "name": "symfony/filesystem",
@@ -2794,8 +2800,8 @@
     "aliases": [],
     "minimum-stability": "stable",
     "stability-flags": {
-        "ryzemcbe/bedrock-data": 10,
-        "ryzemcbe/bedrock-protocol": 10
+        "ryzemcbe/bedrock-data": 20,
+        "ryzemcbe/bedrock-protocol": 20
     },
     "prefer-stable": false,
     "prefer-lowest": false,
@@ -2826,7 +2832,7 @@
         "ext-yaml": ">=2.0.0",
         "ext-zip": "*",
         "ext-zlib": ">=1.2.11",
-        "composer-runtime-api": "^2.1"
+        "composer-runtime-api": "^2.0"
     },
     "platform-dev": {},
     "platform-overrides": {

@@ -14,7 +14,7 @@ use pocketmine\network\mcpe\protocol\ProtocolInfo;
 final class ClientVersionSupportTest extends TestCase{
 	public function testTheLoginAllowlistMatchesTheProtocolDependency() : void{
 		self::assertSame(ProtocolInfo::ACCEPTED_PROTOCOL, array_keys(ClientVersionSupport::getVersions()));
-		self::assertCount(32, ClientVersionSupport::getVersions());
+		self::assertCount(33, ClientVersionSupport::getVersions());
 		self::assertFalse(ClientVersionSupport::isSupported(0));
 	}
 

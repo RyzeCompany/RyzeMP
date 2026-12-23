@@ -7,7 +7,6 @@ on:
       release_tag:
         description: "New immutable tag matching src/VersionInfo.php"
         required: true
-        default: v1.0.0-beta.6
 
 permissions:
   contents: read
@@ -37,6 +36,12 @@ jobs:
           test "$RELEASE_TAG" = "v$version"
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           test -s "docs/releases/$version.md"
+          if jq -e '[.require["ryzemcbe/bedrock-data"], .require["ryzemcbe/bedrock-protocol"]] | all(startswith("1.0.0-beta."))' composer.json >/dev/null; then
+            echo "Both Bedrock dependencies use tagged Composer prereleases"
+          else
+            echo "Release requires tested tagged Bedrock dependencies" >&2
+            exit 1
+          fi
           test -s tools/ryzertc-runtime.json
           for workflow in ryzemp-integration.yml ryzemp-extended-coverage.yml; do
             url="repos/$GITHUB_REPOSITORY/actions/workflows/$workflow/runs?branch=main&head_sha=$GITHUB_SHA&per_page=100"
