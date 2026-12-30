@@ -27,6 +27,7 @@ use pocketmine\data\bedrock\block\BlockStateData;
 use pocketmine\data\bedrock\block\BlockStateSerializeException;
 use pocketmine\data\bedrock\block\BlockStateSerializer;
 use pocketmine\data\bedrock\block\BlockTypeNames;
+use pocketmine\nbt\tag\ByteTag;
 use pocketmine\network\mcpe\ClientVersionSupport;
 use pocketmine\network\mcpe\protocol\ProtocolInfo;
 use pocketmine\utils\AssumptionFailedError;
@@ -62,7 +63,8 @@ final class BlockTranslator{
 				$networkIdsFile !== null
 			),
 			GlobalBlockStateHandlers::getSerializer(),
-			$protocolId < ProtocolInfo::CURRENT_PROTOCOL
+			$protocolId < ProtocolInfo::PROTOCOL_1_26_60,
+			$protocolId >= ProtocolInfo::PROTOCOL_1_26_70
 		);
 	}
 	/**
@@ -78,7 +80,8 @@ final class BlockTranslator{
 	public function __construct(
 		private BlockStateDictionary $blockStateDictionary,
 		private BlockStateSerializer $blockStateSerializer,
-		private bool $allowMissingStates = false
+		private bool $allowMissingStates = false,
+		private bool $usesUpdatedBlockProperties = false
 	){
 		$this->fallbackStateData = BlockStateData::current(BlockTypeNames::INFO_UPDATE, []);
 		$this->fallbackStateId = $this->blockStateDictionary->lookupStateIdFromData($this->fallbackStateData) ??
@@ -93,6 +96,16 @@ final class BlockTranslator{
 		try{
 			$blockStateData = $this->blockStateSerializer->serialize($internalStateId);
 
+			if($this->usesUpdatedBlockProperties){
+				$property = match($blockStateData->getName()){
+					BlockTypeNames::POWERED_REPEATER, BlockTypeNames::UNPOWERED_REPEATER => "locked",
+					BlockTypeNames::SCAFFOLDING => "bottom",
+					default => null
+				};
+				if($property !== null && $blockStateData->getState($property) === null){
+					$blockStateData = BlockStateData::current($blockStateData->getName(), $blockStateData->getStates() + [$property => new ByteTag(0)]);
+				}
+			}
 			$networkId = $this->blockStateDictionary->lookupStateIdFromData($blockStateData);
 			if($networkId === null){
 				if(!$this->allowMissingStates){

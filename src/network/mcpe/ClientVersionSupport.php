@@ -47,7 +47,8 @@ final class ClientVersionSupport{
 		ProtocolInfo::PROTOCOL_1_26_40 => ["1.26.40", "", ""],
 		ProtocolInfo::PROTOCOL_1_26_45 => ["1.26.45", "", ""],
 		ProtocolInfo::PROTOCOL_1_26_52 => ["1.26.52", "-1.26.50", "-1.26.51"],
-		ProtocolInfo::PROTOCOL_1_26_60 => ["1.26.60", "-1.26.60", "-1.26.60"]
+		ProtocolInfo::PROTOCOL_1_26_60 => ["1.26.60", "-1.26.60", "-1.26.60"],
+		ProtocolInfo::PROTOCOL_1_26_70 => ["1.26.70", "-1.26.70", "-1.26.70"]
 	];
 
 	private function __construct(){}
@@ -81,6 +82,7 @@ final class ClientVersionSupport{
 	public static function getBlockNetworkIdsFile(int $protocolId) : ?string{
 		self::getData($protocolId);
 		return match(true){
+			$protocolId >= ProtocolInfo::PROTOCOL_1_26_70 => "block_network_ids-1.26.70.json",
 			$protocolId >= ProtocolInfo::PROTOCOL_1_26_60 => "block_network_ids-1.26.60.json",
 			$protocolId >= ProtocolInfo::PROTOCOL_1_26_52 => "block_network_ids-1.26.50.json",
 			default => null
