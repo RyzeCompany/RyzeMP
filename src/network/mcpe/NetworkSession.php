@@ -2266,6 +2266,9 @@ class NetworkSession{
 			Timings::$playerNetworkSendInventorySync->stopTiming();
 		}
 
+		if($this->handler instanceof ResourcePacksPacketHandler){
+			$this->handler->tickNetherNetChunkQueue();
+		}
 		$this->flushGamePacketQueue();
 	}
 }
