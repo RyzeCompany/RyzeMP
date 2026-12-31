@@ -38,6 +38,7 @@ use pocketmine\network\mcpe\protocol\types\resourcepacks\ResourcePackStackEntry;
 use pocketmine\network\mcpe\protocol\types\resourcepacks\ResourcePackType;
 use pocketmine\network\PacketHandlingException;
 use pocketmine\resourcepacks\ResourcePack;
+use pocketmine\Server;
 use Ramsey\Uuid\Uuid;
 use function array_keys;
 use function array_map;
@@ -92,6 +93,7 @@ class ResourcePacksPacketHandler extends PacketHandler{
 	private \SplQueue $requestQueue;
 
 	private int $activeRequests = 0;
+	private int $lastNetherNetChunkTick = -1;
 
 	/**
 	 * @param ResourcePack[] $resourcePackStack
@@ -278,6 +280,22 @@ class ResourcePacksPacketHandler extends PacketHandler{
 		if($this->activeRequests >= self::MAX_CONCURRENT_CHUNK_REQUESTS || $this->requestQueue->isEmpty()){
 			return;
 		}
+		if($this->session->getTransportName() === "nethernet"){
+			// NetherNet has no packet receipts. Pace queued chunks without treating a local send as an ACK.
+			$tick = Server::getInstance()->getTick();
+			if($this->lastNetherNetChunkTick === $tick){
+				return;
+			}
+			$this->lastNetherNetChunkTick = $tick;
+			[$pack, $chunkIndex] = $this->requestQueue->dequeue();
+			$offset = $chunkIndex * self::PACK_CHUNK_SIZE;
+			if(!$this->session->sendDataPacket(ResourcePackChunkDataPacket::create(
+				$pack->getPackId(), $chunkIndex, $offset, $pack->getPackChunk($offset, self::PACK_CHUNK_SIZE)
+			))){
+				$this->disconnectWithError("Plugin interrupted sending of resource packs");
+			}
+			return;
+		}
 		/**
 		 * @var ResourcePack $pack
 		 * @var int          $chunkIndex
@@ -300,5 +318,12 @@ class ResourcePacksPacketHandler extends PacketHandler{
 					$this->disconnectWithError("Plugin interrupted sending of resource packs");
 				}
 			);
+	}
+
+	/** Continue NetherNet downloads when no new client request arrives. */
+	public function tickNetherNetChunkQueue() : void{
+		if($this->session->getTransportName() === "nethernet"){
+			$this->processChunkRequestQueue();
+		}
 	}
 }
